@@ -3,11 +3,11 @@
  "pakete": [
   "de.gematik.epa#1.4.0-ballot.1",
   "de.gematik.epa.medication#1.4.0-ballot.1",
-  "de.fhir.medication#2.0.0-ballot",
-  "de.gematik.ti#1.5.0-ballot.2",
+  "de.fhir.medication#2.0.0",
+  "de.gematik.ti#1.5.0",
   "de.basisprofil.r4#1.6.0",
-  "kbv.all.st#1.48.0",
-  "hl7.terminology.r4#7.4.0",
+  "kbv.all.st#1.50.0",
+  "hl7.terminology.r4#7.5.0",
   "hl7.fhir.r4.core#4.0.1"
  ],
  "profile": {
@@ -1641,8 +1641,63 @@
      "max": "1"
     },
     {
+     "pfad": "Condition.subject.id",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.reference",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.type",
+     "min": 0,
+     "max": "1"
+    },
+    {
      "pfad": "Condition.subject.identifier",
      "min": 1,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.identifier.id",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.identifier.use",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.identifier.type",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.identifier.system",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.identifier.value",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.identifier.period",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.identifier.assigner",
+     "min": 0,
+     "max": "1"
+    },
+    {
+     "pfad": "Condition.subject.display",
+     "min": 0,
      "max": "1"
     },
     {

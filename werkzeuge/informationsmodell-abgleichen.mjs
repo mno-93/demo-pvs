@@ -3,8 +3,8 @@
  * Abgleich mit dem Informationsmodell der Patient Summary (ADR 0066, DATENMODELL 8).
  *
  * Das Informationsmodell steht im öffentlichen CI-Build des Implementation Guide der Patient
- * Summary — als Baum aus ART-DECOR, ohne FHIR-Profile. Die Demo hat es zuletzt zu dem Stand
- * abgeglichen, den `daten/abgleich/ps-informationsmodell.json` festhält: je Knoten Pfad,
+ * Summary — als Baum aus dem Modellierungswerkzeug, ohne FHIR-Profile. Die Demo hat es zuletzt
+ * zu dem Stand abgeglichen, den `daten/abgleich/ps-informationsmodell.json` festhält: je Knoten Pfad,
  * Kardinalität, Datentyp und Wertelisten, Beschreibung nur als Prüfsumme. Dieses Werkzeug holt den
  * heutigen Stand und nennt, was sich seitdem geändert hat — neue, entfallene und geänderte Knoten.
  * Dann ist DATENMODELL 8 zu prüfen und das Abbild bewusst neu zu schreiben.
@@ -46,7 +46,7 @@ if (!quelle) {
   process.exit(0);
 }
 
-/** HTML der Felder aus ART-DECOR als schlichter Text. */
+/** HTML der Felder des Modells als schlichter Text. */
 function text(html) {
   return String(html ?? '')
     .replace(/<[^>]+>/g, ' ')

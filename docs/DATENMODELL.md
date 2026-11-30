@@ -103,7 +103,7 @@ Spalte „Kard.": Basis R4 → Profil. Pflicht = min 1; MS = Must Support.
 
 ### 4.1 Diagnose → `Condition` nach `ti-condition-diagnosis`
 
-Paket `de.gematik.ti` 1.5.0-ballot.2, abgeleitet von `condition-eu-core`. Pflichtangaben gegen den
+Paket `de.gematik.ti` 1.5.0, abgeleitet von `condition-eu-core`. Pflichtangaben gegen den
 Snapshot 1.5.0 geprüft (15.10.2026). Gegenüber 1.4.0 ist `subject.identifier` nur noch Must Support;
 neu ist der Slice `orphanet`.
 

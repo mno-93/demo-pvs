@@ -29,11 +29,11 @@ const CACHE = process.env.FHIR_PAKETE ?? join(homedir(), '.fhir', 'packages');
 const PAKETE = [
   'de.gematik.epa#1.4.0-ballot.1',
   'de.gematik.epa.medication#1.4.0-ballot.1',
-  'de.fhir.medication#2.0.0-ballot',
-  'de.gematik.ti#1.5.0-ballot.2',
+  'de.fhir.medication#2.0.0',
+  'de.gematik.ti#1.5.0',
   'de.basisprofil.r4#1.6.0',
-  'kbv.all.st#1.48.0',
-  'hl7.terminology.r4#7.4.0',
+  'kbv.all.st#1.50.0',
+  'hl7.terminology.r4#7.5.0',
   'hl7.fhir.r4.core#4.0.1',
 ];
 

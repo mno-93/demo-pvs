@@ -17,7 +17,7 @@ const MS = 'https://gematik.de/fhir/epa-medication/StructureDefinition/';
 describe('Profilprüfung mit den Regeln der Medikationsprofile', () => {
   it('nennt die Pakete, aus denen die Regeln stammen', () => {
     expect(PROFILREGELN_PAKETE).toContain('de.gematik.epa#1.4.0-ballot.1');
-    expect(PROFILREGELN_PAKETE).toContain('de.fhir.medication#2.0.0-ballot');
+    expect(PROFILREGELN_PAKETE).toContain('de.fhir.medication#2.0.0');
   });
 
   it('lässt durch, was das Praxissystem an den Dienst schickt', () => {

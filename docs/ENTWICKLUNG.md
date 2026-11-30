@@ -190,13 +190,10 @@ mit denen des Hauptlaufs kollidieren — `epa-mhd-document-reference` gibt es in
 Das Skript legt Dateien, deren Profil oder deren Einträge unter `vorschau.profile` fallen, in
 `ressourcen-vorschau` ab und prüft sie in einem zweiten Lauf gegen `vorschau.pakete`, darunter
 `de.gematik.epa.mhd` 1.2.0-ballot.1 und `de.gematik.epa` 1.4.0-ballot.1. Das Paket
-`de.gematik.epa.eps` 1.0.0-ballot.1 liegt nicht in der Registry: Es kommt als Datei aus
-`~/.fhir/vorschau` (oder `FHIR_VORSCHAU_PAKETE`), mit fester Prüfsumme aus der Konfiguration.
-Lokal einmal ablegen:
-
-```bash
-mkdir -p ~/.fhir/vorschau && curl -fsSL -o "$HOME/.fhir/vorschau/de.gematik.epa.eps#1.0.0-ballot.1.tgz" https://gemspec.gematik.de/ig/fhir/epa-eps/1.0.0-ballot.1/package.tgz
-```
+`de.gematik.epa.eps` 1.0.0-ballot.1 kommt seit dem 30.11.2026 aus der Registry wie die übrigen
+Pakete; die Datei von gemspec hat dieselbe Prüfsumme. Für Pakete ohne Registry-Eintrag bleibt
+`vorschau.dateien` in der Konfiguration: Datei aus `~/.fhir/vorschau` (oder `FHIR_VORSCHAU_PAKETE`) mit
+fester Prüfsumme.
 
 Die CI holt die Datei im Job „FHIR-Validator“ und prüft die Summe; das Skript prüft sie ein
 zweites Mal. Der Bericht des Vorschau-Laufs steht in `bericht-vorschau.json`.
