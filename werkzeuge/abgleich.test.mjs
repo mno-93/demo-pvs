@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { vergleichen } from './versionen.mjs';
@@ -46,5 +47,18 @@ describe('Abbild des Informationsmodells', () => {
 
   it('nennt keine Adresse der Quelle — die steht nur im Secret der CI', () => {
     expect(JSON.stringify(abbild)).not.toMatch(/https?:\/\/[^"]*github\.io/);
+  });
+});
+
+describe('Abgleich des Informationsmodells', () => {
+  it('meldet eine Quelle ohne Modellbaum als Fehler, nicht als Abweichung', () => {
+    // Ein Absturz endete früher mit 1 und galt als „abweichend“ — ohne Text im Bericht.
+    const lauf = spawnSync(
+      process.execPath,
+      ['werkzeuge/informationsmodell-abgleichen.mjs', '--quelle', 'package.json'],
+      { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } },
+    );
+    expect(lauf.status).toBe(3);
+    expect(lauf.stdout).toContain('**Nicht abrufbar:** kein Modellbaum');
   });
 });

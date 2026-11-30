@@ -274,7 +274,9 @@ node werkzeuge/informationsmodell-abgleichen.mjs --quelle <Datei oder Adresse>
 
 **Einrichten:** Die Adresse des Informationsmodells im öffentlichen CI-Build des Implementation
 Guide gehört als Secret `PS_INFORMATIONSMODELL_URL` in die Einstellungen des Repositorys, nicht in
-den Code (Vertraulichkeitsprüfung). Ohne Secret überspringt der Workflow diesen Teil und sagt es.
+den Code (Vertraulichkeitsprüfung). Gemeint ist die **JSON-Datei** des Modellbaums, nicht die HTML-Seite,
+die ihn anzeigt. Ohne Secret überspringt der Workflow diesen Teil und sagt es. Ist die Quelle nicht
+abrufbar oder kein Modellbaum, steht der Grund im Issue und der Lauf ist rot.
 
 **Wenn etwas abweicht:**
 

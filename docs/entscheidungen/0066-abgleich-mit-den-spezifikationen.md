@@ -53,3 +53,6 @@ Knoten.
   Profil.
 - ▸ Ohne Secret läuft der Modellabgleich nicht; der Workflow meldet das, statt „keine Änderung“ zu
   behaupten.
+- Ist die Quelle nicht abrufbar oder kein Modellbaum (etwa die HTML-Seite statt der JSON-Datei), meldet
+  das Werkzeug den Grund ohne die Adresse und endet mit 3; der Bericht hält das Issue offen, der Lauf
+  ist rot (Nachtrag 30.11.2026, nach dem ersten Lauf mit Secret).

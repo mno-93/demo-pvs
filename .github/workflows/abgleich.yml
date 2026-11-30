@@ -64,7 +64,9 @@ jobs:
           set -e
           cat ausgabe/abgleich/modell.md
           if [ "$rc" -eq 1 ]; then echo abweichend > ausgabe/abgleich/modell.status; fi
-          if [ "$rc" -gt 1 ]; then exit "$rc"; fi
+          # 3: Quelle nicht abrufbar oder kein Modellbaum — im Bericht melden, am Ende rot.
+          if [ "$rc" -eq 3 ]; then echo fehler > ausgabe/abgleich/modell.status; fi
+          if [ "$rc" -eq 2 ] || [ "$rc" -gt 3 ]; then exit "$rc"; fi
 
       # Probelauf nur, wenn es neue Versionen gibt — mit denselben Schritten wie in demo.yml.
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
@@ -126,3 +128,11 @@ jobs:
             ausgabe/abgleich
             ausgabe/fhir-validierung
           if-no-files-found: ignore
+
+      - name: Informationsmodell nicht abrufbar
+        if: always()
+        run: |
+          if [ -f ausgabe/abgleich/modell.status ] && grep -qx fehler ausgabe/abgleich/modell.status; then
+            echo "::error::Informationsmodell nicht abrufbar — Secret PS_INFORMATIONSMODELL_URL prüfen (JSON-Datei des Modellbaums)."
+            exit 1
+          fi

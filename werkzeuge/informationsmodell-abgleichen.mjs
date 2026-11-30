@@ -18,7 +18,8 @@
  * ohne Fehler — ein fehlender Zugang ist keine Abweichung.
  *
  * Ergebnis: Zusammenfassung auf der Konsole und, in GitHub Actions, auf der Seite des Laufs.
- * Rückgabewert 1 bei Abweichungen (ohne --aktualisieren), sonst 0.
+ * Rückgabewert 1 bei Abweichungen (ohne --aktualisieren), 3, wenn die Quelle nicht abrufbar oder
+ * kein Modellbaum ist, sonst 0. Die Meldung nennt die Adresse nicht: Sie landet im Issue.
  */
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -105,13 +106,37 @@ function knotenAus(baum) {
 async function laden(ort) {
   if (/^https?:\/\//.test(ort)) {
     const antwort = await fetch(ort);
-    if (!antwort.ok) throw new Error(`Informationsmodell nicht abrufbar: ${antwort.status}`);
+    if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+    const typ = (antwort.headers.get('content-type') ?? '').split(';')[0];
+    if (!typ.includes('json'))
+      throw new Error(
+        `keine JSON-Datei (${typ || 'ohne Typ'}) — die Quelle muss auf die JSON-Datei des Modellbaums zeigen, nicht auf die HTML-Seite`,
+      );
     return antwort.json();
   }
   return JSON.parse(readFileSync(ort, 'utf8'));
 }
 
-const baum = await laden(quelle);
+let baum;
+try {
+  baum = await laden(quelle);
+  if (!Array.isArray(baum) || !baum.some((k) => k?.parent === '#' && k.data))
+    throw new Error('kein Modellbaum (erwartet: Liste von Knoten mit id, parent und data)');
+} catch (fehler) {
+  // Den Inhalt nicht wiedergeben: Er kann aus einer fremden Seite stammen.
+  const grund =
+    fehler instanceof SyntaxError
+      ? 'kein JSON'
+      : fehler.cause?.code
+        ? `${fehler.message} (${fehler.cause.code})`
+        : fehler.message;
+  ausgeben(
+    `### Informationsmodell der Patient Summary
+
+**Nicht abrufbar:** ${grund}. Abgleich nicht möglich — die Quelle prüfen (in der CI das Secret PS_INFORMATIONSMODELL_URL).`,
+  );
+  process.exit(3);
+}
 const heute = knotenAus(baum);
 const wurzelname = baum.find((k) => k.parent === '#')?.data?.name ?? '';
 

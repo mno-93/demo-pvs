@@ -22,7 +22,8 @@ const lesen = (datei) =>
 const pakete = existsSync(join(ORDNER, 'pakete.json'))
   ? JSON.parse(readFileSync(join(ORDNER, 'pakete.json'), 'utf8'))
   : { abweichend: 0 };
-const modellAbweichend = lesen('modell.status') === 'abweichend';
+// abweichend | fehler (Quelle nicht abrufbar) | leer (keine Änderung oder übersprungen)
+const modellAbweichend = ['abweichend', 'fehler'].includes(lesen('modell.status'));
 const validierung = lesen('validierung.status'); // bestanden | Fehler | leer (nicht gelaufen)
 const abweichend = pakete.abweichend > 0 || modellAbweichend;
 
