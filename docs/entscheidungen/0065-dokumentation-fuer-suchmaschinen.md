@@ -20,7 +20,7 @@ dem Code.
    gespiegelt werden, zeigen auf die Dateiansicht im Repository (`QUELLTEXT_URL`). Der Bau bricht
    ab, wenn ein Verweis oder Anker im Spiegel ins Leere geht.
 2. **Die Startseite ist indexierbar.** Sie trägt kein `noindex` mehr, dafür eine Beschreibung, den
-   Bestätigungs-Tag der Bing Webmaster Tools und in `<noscript>` Verweise auf die Dokumentation.
+   Bestätigungs-Tags der Bing Webmaster Tools und der Google Search Console und in `<noscript>` Verweise auf die Dokumentation.
    `404.html` bleibt `noindex`.
 3. **Suchmaschinen bekommen eine Karte.** Auf `main` setzt der Workflow `SEITE_URL`; dann entstehen
    `sitemap.xml` (Startseite und alle Doku-Seiten) und kanonische Adressen. `llms.txt` listet die
@@ -49,4 +49,6 @@ unveränderter Adressen können als Missbrauch gelten. Gemeldet wird deshalb von
   Tests daneben). Neue Auszeichnungen dort ergänzen; rohes HTML erscheint als Text.
 - Was in `docs/` steht, ist mit der nächsten Veröffentlichung von `main` als eigene Seite auffindbar —
   die Regeln für das Repository (`CLAUDE.md`, „Was nie ins Repository darf“) gelten unverändert.
-- ⚠ Ob und wann Bing die Seiten aufnimmt, entscheidet Bing; Sitemap und IndexNow sind Hinweise.
+- ⚠ Ob und wann Bing und Google die Seiten aufnehmen, entscheiden sie; Sitemap und IndexNow sind
+  Hinweise. Google nimmt keine IndexNow-Meldungen an; dort wird die Sitemap in der Search Console
+  eingereicht (Nachtrag 30.11.2026).

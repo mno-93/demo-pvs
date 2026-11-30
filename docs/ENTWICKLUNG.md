@@ -63,7 +63,8 @@ Mit `SEITE_URL` (setzt der Workflow nur auf `main`) entstehen `sitemap.xml` und 
 Adressen; mit `QUELLTEXT_URL` zeigen Verweise auf Quelltext in die Dateiansicht des Repositorys.
 Vorschauen erhalten `noindex` und keine Sitemap. Nach einer Veröffentlichung mit geänderter
 Dokumentation den Workflow „Bei Bing melden“ (`indexnow.yml`) von Hand starten, zuerst mit
-„Nur prüfen“. Lokal: `SEITE_URL=https://<konto>.github.io/<repository>/ npm run build:gehostet -- --basis <repository>`.
+„Nur prüfen“. Google nimmt IndexNow nicht an; die Sitemap ist dort einmal in der Search Console
+eingereicht und wird von Google selbst erneut gelesen. Lokal: `SEITE_URL=https://<konto>.github.io/<repository>/ npm run build:gehostet -- --basis <repository>`.
 
 Prüfliste für die gehostete Fassung: `npm run build:gehostet -- --basis demo-pvs`, Vorschau mit
 `--base /demo-pvs/`, eine tiefe Adresse direkt aufrufen, eGK einlesen, ein Rezept senden, im

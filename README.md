@@ -90,7 +90,8 @@ Plan voraus).
 
 Mit veröffentlicht wird die Dokumentation als HTML ohne JavaScript unter `…/doku/`, dazu
 `llms.txt` und `sitemap.xml` für Suchmaschinen und KI-Assistenten (ADR 0065). Gemeldet wird sie
-über den Workflow „Bei Bing melden“. Lokal ansehen:
+über den Workflow „Bei Bing melden“; bei Google über die in der Search Console eingereichte
+Sitemap. Lokal ansehen:
 
 ```bash
 npm run build:gehostet
