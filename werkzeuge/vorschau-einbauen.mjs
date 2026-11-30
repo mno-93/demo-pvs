@@ -15,7 +15,15 @@
  * Weiche lädt stattdessen die Startseite des Teils, zu dem die Adresse gehört. Ohne `--vorschau`
  * bleibt alles, wie `gehostet-bauen.mjs` es hinterlassen hat.
  */
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { join } from 'node:path';
 
 const argumente = process.argv.slice(2);
@@ -62,6 +70,35 @@ for (const v of vorschauen) {
   cpSync(v.ordner, ort, { recursive: true });
   // Die 404.html des Branchs greift unter Pages nie; die Weiche unten vertritt sie.
   rmSync(join(ort, '404.html'), { force: true });
+  vomIndexAusnehmen(ort);
+}
+
+/**
+ * Vorschauen sind Diskussionsstände und gehören in keinen Suchindex (ADR 0065): jede Seite mit
+ * `noindex`, keine eigene Sitemap, keine llms.txt, kein IndexNow-Schlüssel.
+ */
+function vomIndexAusnehmen(ordner) {
+  for (const e of readdirSync(ordner, { withFileTypes: true })) {
+    const pfad = join(ordner, e.name);
+    if (e.isDirectory()) vomIndexAusnehmen(pfad);
+    else if (
+      e.name === 'sitemap.xml' ||
+      e.name === 'llms.txt' ||
+      /^[0-9a-f]{32}\.txt$/.test(e.name)
+    )
+      rmSync(pfad);
+    else if (e.name.endsWith('.html')) {
+      const html = readFileSync(pfad, 'utf8');
+      if (/<meta name="robots"/.test(html)) continue;
+      writeFileSync(
+        pfad,
+        html.replace(
+          /<meta charset="utf-8" ?\/?>/,
+          (m) => `${m}\n    <meta name="robots" content="noindex, nofollow" />`,
+        ),
+      );
+    }
+  }
 }
 
 const kopf = `<!doctype html>

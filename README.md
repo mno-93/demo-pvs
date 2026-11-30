@@ -86,7 +86,11 @@ und sobald
 
 Die Seite ist dann unter `https://<konto>.github.io/<repository>/` **öffentlich** erreichbar,
 auch wenn das Repository privat ist (Pages aus privaten Repositorys setzt einen kostenpflichtigen
-Plan voraus). Lokal ansehen:
+Plan voraus).
+
+Mit veröffentlicht wird die Dokumentation als HTML ohne JavaScript unter `…/doku/`, dazu
+`llms.txt` und `sitemap.xml` für Suchmaschinen und KI-Assistenten (ADR 0065). Gemeldet wird sie
+über den Workflow „Bei Bing melden“. Lokal ansehen:
 
 ```bash
 npm run build:gehostet

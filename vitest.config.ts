@@ -4,7 +4,11 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [react()],
   test: {
-    include: ['packages/*/src/**/*.test.ts', 'packages/*/src/**/*.test.tsx'],
+    include: [
+      'packages/*/src/**/*.test.ts',
+      'packages/*/src/**/*.test.tsx',
+      'werkzeuge/**/*.test.mjs',
+    ],
     environment: 'node',
     // Nur die Oberflächentests brauchen eine Browserumgebung; die Fachlogik wird
     // bewusst ohne sie geprüft.

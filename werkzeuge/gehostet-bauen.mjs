@@ -10,7 +10,7 @@
  * Windows führt npm Skripte mit cmd.exe aus, das weder diese Zuweisung noch `cp` kennt.
  */
 import { spawnSync } from 'node:child_process';
-import { copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const argumente = process.argv.slice(2);
 const stelle = argumente.indexOf('--basis');
@@ -38,5 +38,23 @@ const bau = spawnSync('npm', ['run', 'build'], {
 if (bau.status !== 0) process.exit(bau.status ?? 1);
 
 // GitHub Pages liefert für unbekannte Pfade 404.html aus: dieselbe Seite, damit tiefe Adressen laden.
-copyFileSync('packages/pvs/dist/index.html', 'packages/pvs/dist/404.html');
+// Sie geht mit Status 404 hinaus und soll nicht in einen Suchindex.
+const start = readFileSync('packages/pvs/dist/index.html', 'utf8');
+writeFileSync(
+  'packages/pvs/dist/404.html',
+  start.replace(
+    '<meta charset="utf-8" />',
+    '<meta charset="utf-8" />\n    <meta name="robots" content="noindex" />',
+  ),
+);
+
+// Dokumentation als HTML ohne JavaScript, llms.txt und — mit SEITE_URL — sitemap.xml (ADR 0065).
+const spiegel = spawnSync(
+  process.execPath,
+  ['werkzeuge/doku-spiegeln.mjs', '--ziel', 'packages/pvs/dist'],
+  {
+    stdio: 'inherit',
+  },
+);
+if (spiegel.status !== 0) process.exit(spiegel.status ?? 1);
 console.info(`Gehostete Fassung gebaut (Unterpfad ${basis ?? '/'}): packages/pvs/dist`);

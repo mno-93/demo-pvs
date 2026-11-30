@@ -156,6 +156,11 @@ jobs:
       - name: Bauen mit Simulator im Browser
         env:
           BASIS: /${{ github.event.repository.name }}/
+          # Öffentliche Adresse und Dateiansicht für den Doku-Spiegel (ADR 0065): sitemap.xml,
+          # kanonische Adressen und Verweise auf Quelltext. Nur für main; Vorschauen und andere
+          # Branches bauen ohne Sitemap.
+          SEITE_URL: ${{ github.ref == 'refs/heads/main' && format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) || '' }}
+          QUELLTEXT_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main
         run: npm run build:gehostet
       - name: Vorschauen einbauen
         # Branches aus .github/vorschau-branches.txt, je unter /<repository>/vorschau/<branch>/

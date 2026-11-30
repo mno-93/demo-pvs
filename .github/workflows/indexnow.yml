@@ -1,0 +1,32 @@
+# Meldet die Adressen der veröffentlichten Demo per IndexNow an Bing (ADR 0065).
+#
+# Nur von Hand, nach einer Veröffentlichung mit geänderter Dokumentation: IndexNow erwartet
+# Meldungen bei geänderten Inhalten, nicht bei jedem Push. „Nur prüfen“ zeigt, was gemeldet würde.
+name: Bei Bing melden
+
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: Nur prüfen, nichts melden
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    if: github.ref == 'refs/heads/main' && vars.PAGES_FREIGEGEBEN == 'ja'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - name: Adressen melden
+        env:
+          SEITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node werkzeuge/indexnow-melden.mjs ${{ inputs.probe && '--probe' || '' }}
