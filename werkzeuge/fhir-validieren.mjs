@@ -43,7 +43,10 @@ import {
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const konfiguration = JSON.parse(readFileSync('werkzeuge/fhir-validator.json', 'utf8'));
+// FHIR_VALIDATOR_KONFIG: eine andere Konfiguration, etwa mit den jüngsten Paketversionen aus
+// werkzeuge/pakete-aktuell.mjs --neueste (Abgleich, ADR 0066). Sonst die eingetragene.
+const KONFIGURATION = process.env.FHIR_VALIDATOR_KONFIG ?? 'werkzeuge/fhir-validator.json';
+const konfiguration = JSON.parse(readFileSync(KONFIGURATION, 'utf8'));
 const ORDNER = join('ausgabe', 'fhir-validierung');
 const RESSOURCEN = join(ORDNER, 'ressourcen');
 const BERICHT = join(ORDNER, 'bericht.json');

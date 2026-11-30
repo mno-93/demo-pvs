@@ -300,27 +300,31 @@ Laborbefunds nach `section:result` und die Auflösung jedes Verweises im Befund
 
 ## 8 Abgleich mit dem Informationsmodell der Patient Summary
 
-Quelle: Informationsmodell „MIO ePA EU Patient Summary“ im öffentlichen CI-Build des Implementation
-Guide, Stand 17.11.2026 (Verweis in [QUELLEN.md](QUELLEN.md)). Das Modell ist ein Arbeitsstand, kein FHIR-Profil: Es nennt Elemente,
+Quelle: Informationsmodell „MIO ePA Patient Summary“ im öffentlichen CI-Build des Implementation
+Guide, Stand 30.11.2026 (Verweis in [QUELLEN.md](QUELLEN.md)). Bis zum 25.11. hieß es „MIO ePA EU
+Patient Summary“. Mit welchem Stand die Demo zuletzt abgeglichen wurde, hält
+`daten/abgleich/ps-informationsmodell.json` fest; ändert sich das Modell, meldet es der wöchentliche
+Abgleich (ADR 0066, ENTWICKLUNG „Abgleich mit den Spezifikationen“). Das Modell ist ein Arbeitsstand, kein FHIR-Profil: Es nennt Elemente,
 Kardinalitäten und Wertelisten, die Profile folgen später. Die Demo bildet ab, was ihre Abläufe
 brauchen; Abweichungen stehen hier.
 
 ### 8.1 Patient Summary
 
-| Element im Modell                                                                                               | Kard.         | Demo                                                                                           | Stand            |
-| --------------------------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------- | ---------------- |
-| Subjekt (TI Patient)                                                                                            | 1..1          | `subject`                                                                                      | abgebildet       |
-| Zuletzt bearbeitet                                                                                              | 1..1          | `Composition.date`, „zuletzt geändert“ im Kopf                                                 | abgebildet       |
-| Autor:in (TI Practitioner, PractitionerRole)                                                                    | 1..\*         | `author` ist der Dienst (Device), wie in der gematik-EPS                                       | **abweichend** ▸ |
-| Allergien/Unverträglichkeiten                                                                                   | 1..1          | Abschnitt 48765-2 mit Leergrund                                                                | abgebildet       |
-| Diagnosen: Aktive Diagnosen, Vergangene Diagnosen                                                               | 1..1; je 0..1 | Abschnitt 11450-4, im Erzähltext und in der Anzeige geteilt, aktive zuerst (SPEZIFIKATION 7.2) | abgebildet ⚠     |
-| Impfungen/Prophylaxen                                                                                           | 1..1          | Abschnitt 11369-6                                                                              | abgebildet       |
-| Implantate/Geräte                                                                                               | 1..1          | Abschnitt 46264-8                                                                              | abgebildet       |
-| Medikationen                                                                                                    | 1..1          | Abschnitt 10160-0 aus eMP bzw. eML                                                             | abgebildet       |
-| Prozeduren                                                                                                      | 1..1          | Abschnitt 47519-4                                                                              | abgebildet       |
-| Diagnostische Resultate (Laborbefund dgLP)                                                                      | 0..1          | Abschnitt 30954-2 aus dgLP-Befunden                                                            | abgebildet       |
-| Persönliche Erklärungen                                                                                         | 0..1          | Abschnitt 42348-3, leer                                                                        | abgebildet       |
-| Medizinische Warnungen, Funktionszustand, Anamnese, Schwangerschaft, Sozial- und Reiseanamnese, Versorgungsplan | je 0..1       | —                                                                                              | nicht abgebildet |
+| Element im Modell                                                                                               | Kard.           | Demo                                                                                                                                               | Stand            |
+| --------------------------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| Subjekt (TI Patient)                                                                                            | 1..1            | `subject`                                                                                                                                          | abgebildet       |
+| Zuletzt bearbeitet                                                                                              | 1..1            | `Composition.date`, „zuletzt geändert“ im Kopf                                                                                                     | abgebildet       |
+| Autor:in (TI Practitioner, PractitionerRole)                                                                    | 1..\*           | `author` ist der Dienst (Device), wie in der gematik-EPS                                                                                           | **abweichend** ▸ |
+| Allergien/Unverträglichkeiten                                                                                   | 1..1            | Abschnitt 48765-2 mit Leergrund                                                                                                                    | abgebildet       |
+| Diagnosen: Aktive Diagnosen, Vergangene Diagnosen                                                               | 1..1; je 0..1   | Abschnitt 11450-4, im Erzähltext und in der Anzeige geteilt, aktive zuerst (SPEZIFIKATION 7.2)                                                     | abgebildet ⚠     |
+| Impfungen/Prophylaxen                                                                                           | 1..1            | Abschnitt 11369-6                                                                                                                                  | abgebildet       |
+| Implantate/Geräte                                                                                               | 1..1            | Abschnitt 46264-8                                                                                                                                  | abgebildet       |
+| Medikationen (TI MedicationRequest dgMP, TI MedicationStatement dgMP)                                           | 1..1            | Abschnitt 10160-0 aus eMP bzw. eML; `emp-medication-request` und `epa-medication-statement` (1.4.0-ballot.1) leiten sich von diesen TI-Profilen ab | abgebildet       |
+| Grund für Leereintrag (je Pflichtabschnitt), HL7 Data Absent Reason (`vs-data-absent-reasons-reduced`)          | 1..1, wenn leer | `section.emptyReason` mit `list-empty-reason` (`unavailable`, `withheld`), wie `composition-eu-eps`                                                | **abweichend** ⚠ |
+| Prozeduren                                                                                                      | 1..1            | Abschnitt 47519-4                                                                                                                                  | abgebildet       |
+| Diagnostische Resultate (Laborbefund dgLP)                                                                      | 0..1            | Abschnitt 30954-2 aus dgLP-Befunden                                                                                                                | abgebildet       |
+| Persönliche Erklärungen                                                                                         | 0..1            | Abschnitt 42348-3, leer                                                                                                                            | abgebildet       |
+| Medizinische Warnungen, Funktionszustand, Anamnese, Schwangerschaft, Sozial- und Reiseanamnese, Versorgungsplan | je 0..1         | —                                                                                                                                                  | nicht abgebildet |
 
 - ⚠ **Aktive und vergangene Diagnosen:** `composition-eu-eps` (1.0.0-ballot) kennt keine
   Unterabschnitte und hat den Abschnitt der früheren Probleme gestrichen; das EHDS-Modell (Xt-EHR
@@ -328,6 +332,11 @@ brauchen; Abweichungen stehen hier.
   Die Demo bleibt bei einem Abschnitt und teilt nach dem klinischen Status: inaktiv, Remission und
   behoben gelten als vergangen, ohne Status als aktiv. Wie das Modell die Teilung in FHIR abbildet,
   ist offen.
+- ⚠ **Grund für Leereintrag:** Seit dem 30.11.2026 bindet das Modell die HL7 Data Absent Reason
+  (`unknown`, `not-asked`, `asked-unknown`, `asked-declined`, `as-text`) statt der Leergründe der
+  Liste; „keine vorhanden“ (`nilknown`) gibt es damit nicht mehr. Die Demo trägt den Grund wie
+  `composition-eu-eps` an der Section (`list-empty-reason`). Wo die Data Absent Reason im Profil
+  steht — als Leereintrag oder an der Section —, ist offen.
 - ▸ **Autor:in:** Das Modell nennt eine verantwortliche Person. Die gematik-EPS und die Demo nennen
   den Dienst, weil niemand die zusammengestellte Übersicht verantwortet (SPEZIFIKATION 6.4, „Wer
   darf ändern?“).
@@ -364,6 +373,7 @@ brauchen; Abweichungen stehen hier.
 | Reaktion: Manifestation (SNOMED CT)                              | 1..\*, Code **1..1**                         | SNOMED CT aus der Werteliste; Freitext möglich                         | **abweichend** (Freitext) |
 | Reaktion: Schweregrad, Ereignisdatum, Expositionsweg             | 0..1                                         | abgebildet                                                             | abgebildet                |
 | Reaktion: Zeitliche Latenz, mit Vorauswahl < 6 h, 6–24 h, > 24 h | 0..1                                         | —                                                                      | nicht abgebildet          |
+| Reaktion: Spezifische Substanz (SNOMED CT oder EMA SPOR SMS)     | 0..1                                         | —                                                                      | nicht abgebildet          |
 | Beteiligte Personen, Notiz                                       | 0..\*                                        | Namen als Text; Notiz                                                  | teilweise                 |
 
 ▸ Seit dem Stand vom 17.11.2026 verlangt das Modell für Substanz und Manifestation einen Code. Die
@@ -372,18 +382,41 @@ ein solcher Eintrag entspricht dem Modell nicht.
 
 ### 8.4 Impfung
 
-| Element im Modell                                           | Kard.                    | Demo (4.3)                                                      | Stand                  |
-| ----------------------------------------------------------- | ------------------------ | --------------------------------------------------------------- | ---------------------- |
-| Impfstoff: ATC oder SNOMED CT (IPS-Wertelisten)             | einer von beiden Pflicht | ATC mit PZN und Text                                            | abgebildet ⚠           |
-| Impfzeitpunkt                                               | 1..1 (Datum und Zeit)    | Datum                                                           | abgebildet             |
-| Status: abgeschlossen, nicht durchgeführt                   | 1..1                     | dazu `entered-in-error` für die Berichtigung in der ✦ Impfliste | **erweitert**          |
-| Zielerkrankung (SNOMED CT)                                  | 0..\*, Code 1..1         | abgebildet                                                      | abgebildet             |
-| Impfende Person/Einrichtung, Verantwortliche Einrichtung    | 0..1                     | Name als `performer.actor.display`                              | teilweise              |
-| Verabreichtes Produkt (Arzneimittel des Medication Service) | 0..1                     | —                                                               | nicht abgebildet       |
-| Notiz                                                       | 0..\*                    | abgebildet                                                      | abgebildet             |
-| —                                                           | —                        | Dosisnummer, Charge (aus `immunization-eu-core`)                | über das Modell hinaus |
+| Element im Modell                                                                | Kard.                    | Demo (4.3)                                                      | Stand                  |
+| -------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------- | ---------------------- |
+| Impfstoff: ATC oder SNOMED CT (IPS-Wertelisten, `required`)                      | einer von beiden Pflicht | ATC mit PZN und Text                                            | abgebildet ⚠           |
+| Impfzeitpunkt                                                                    | 1..1 (Datum und Zeit)    | Datum                                                           | abgebildet             |
+| Status: abgeschlossen, nicht durchgeführt                                        | 1..1                     | dazu `entered-in-error` für die Berichtigung in der ✦ Impfliste | **erweitert**          |
+| Zielerkrankung (SNOMED CT)                                                       | 0..\*, Code 1..1         | abgebildet                                                      | abgebildet             |
+| Impfende Person (TI Practitioner, PractitionerRole), Verantwortliche Einrichtung | 0..1                     | Name als `performer.actor.display`                              | teilweise              |
+| Verabreichtes Produkt: Referenz auf TI Medication dgMP                           | 0..1                     | —                                                               | nicht abgebildet       |
+| Notiz                                                                            | 0..\*                    | abgebildet                                                      | abgebildet             |
+| —                                                                                | —                        | Dosisnummer, Charge (aus `immunization-eu-core`)                | über das Modell hinaus |
 
 ⚠ **ATC:** Das Modell bindet die IPS-Werteliste `vaccines-whoatc-uv-ips` mit dem System der WHO
 (`http://www.whocc.no/atc`). Die Demo führt die amtliche deutsche Fassung des BfArM
 (`http://fhir.de/CodeSystem/bfarm/atc`); die Codes J07… sind gleich, das System nicht. Welches im
 Profil gilt, ist offen.
+
+### 8.5 Prozedur
+
+Die Demo übernimmt Prozeduren aus dem strukturierten Entlassbrief (SPEZIFIKATION 7.2, ADR 0031) und
+erfasst selbst keine.
+
+| Element im Modell                                                    | Kard.       | Demo                                                          | Stand             |
+| -------------------------------------------------------------------- | ----------- | ------------------------------------------------------------- | ----------------- |
+| Status; Statusgrund (SNOMED CT) bei „not-done“                       | 1..1; 0..1  | `completed`                                                   | abgebildet        |
+| Prozedur: Code-Auswahl mit SNOMED CT **1..1**, OPS 0..1; Bezeichnung | 1..\*       | OPS mit Bezeichnung, ohne SNOMED CT                           | **abweichend** ▸  |
+| Kategorie (SNOMED CT)                                                | 0..1        | —                                                             | nicht abgebildet  |
+| Durchführung: Zeitpunkt, Zeitraum, Alter, Lebensphase, Freitext      | 0..1        | `performedDateTime`                                           | abgebildet        |
+| Dokumentationsdatum, dokumentierende und durchführende Person        | 0..1, 0..\* | —                                                             | nicht abgebildet  |
+| Begründung: Referenz auf eine Diagnose                               | 0..\*       | —                                                             | nicht abgebildet  |
+| Körperstelle (SNOMED CT, `required`, oder Körperstruktur)            | 0..\*       | —                                                             | nicht abgebildet  |
+| Outcome (SNOMED CT 1..1), Komplikationen (Code oder Referenz)        | 0..1, 0..\* | —                                                             | nicht abgebildet  |
+| Betroffene und verwendete Geräte (Referenz)                          | 0..\*       | Implantat getrennt als DeviceUseStatement (Abschnitt 46264-8) | anders abgebildet |
+| Notiz                                                                | 0..\*       | —                                                             | nicht abgebildet  |
+
+▸ **SNOMED CT 1..1 für den Prozedurcode:** Seit dem 30.11.2026 verlangt das Modell neben OPS einen
+SNOMED-CT-Code. Der Entlassbrief der Demo kodiert wie ein deutsches Krankenhaus mit OPS; eine
+Prozedur ohne SNOMED-CT-Code entspricht dem Modell nicht. Ob ein Aktensystem den Code beim
+Übernehmen aus dem Brief ergänzt oder der Brief ihn tragen muss, ist offen.

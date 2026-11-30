@@ -77,6 +77,12 @@ ePA-Simulator im Browser läuft — ePA, E-Rezepte und Demo-Steuerung funktionie
 den Bestand zurück. Das Ergebnis des Validators steht auf der Seite des Laufs
 ([ADR 0041](docs/entscheidungen/0041-validator-in-der-ci.md)).
 
+Wöchentlich prüft [`.github/workflows/abgleich.yml`](.github/workflows/abgleich.yml), ob neue
+Fassungen der Spezifikationen erschienen sind und ob sich das Informationsmodell der Patient
+Summary geändert hat; gibt es Neues, prüft der Validator die Demo probehalber gegen die jüngsten
+Versionen, und ein Issue nennt, was nachzuziehen ist
+([ADR 0066](docs/entscheidungen/0066-abgleich-mit-den-spezifikationen.md)).
+
 Veröffentlicht wird auf GitHub Pages von `main`, wenn der Validator ohne Fehler durchgelaufen ist
 und sobald
 

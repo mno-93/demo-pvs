@@ -257,6 +257,39 @@ an der Instanz FHIR-gerecht abfangen, geht das vor (ADR 0040).
   der Laborbefund unter MHD 1.2.0 sind mit einem Validatorlauf zu klären.
 - **Warnungen.** Sie lassen den Lauf nicht scheitern. Zu beachten: `DosageWarnungViererschemaInText` (Dosierung als Text statt strukturiert) und `icd-5` bei einer behobenen Diagnose mit Zusatzkennzeichen „G“ (DATENMODELL, Abschnitt 7).
 
+## Abgleich mit den Spezifikationen
+
+Wöchentlich (montags) und auf Abruf prüft der Workflow „Abgleich mit den Spezifikationen“
+(`.github/workflows/abgleich.yml`, ADR 0066), ob die Demo noch gegen die zuletzt veröffentlichten
+Fassungen prüft und ob das Informationsmodell der Patient Summary noch dem Stand von DATENMODELL 8
+entspricht. Das Ergebnis steht auf der Seite des Laufs und in einem Issue „Abgleich mit den
+veröffentlichten Spezifikationen“, das der Workflow fortschreibt und schließt, sobald nichts mehr
+abweicht.
+
+```bash
+# Paketversionen gegen die Registry; mit --neueste eine Konfiguration für den Probelauf
+node werkzeuge/pakete-aktuell.mjs --neueste ausgabe/abgleich/fhir-validator-neueste.json
+# Probelauf: die Demo gegen die jüngsten Versionen
+FHIR_VALIDATOR_KONFIG=ausgabe/abgleich/fhir-validator-neueste.json npm run fhir:validieren
+# Informationsmodell gegen das Abbild (Quelle als Datei oder Adresse)
+node werkzeuge/informationsmodell-abgleichen.mjs --quelle <Datei oder Adresse>
+```
+
+**Einrichten:** Die Adresse des Informationsmodells im öffentlichen CI-Build des Implementation
+Guide gehört als Secret `PS_INFORMATIONSMODELL_URL` in die Einstellungen des Repositorys, nicht in
+den Code (Vertraulichkeitsprüfung). Ohne Secret überspringt der Workflow diesen Teil und sagt es.
+
+**Wenn etwas abweicht:**
+
+1. **Neue Paketversion oder freigegebener Ballot:** Spezifikation lesen, den Probelauf ansehen,
+   Simulator, Profilregeln (`node werkzeuge/profilregeln-erzeugen.mjs`) und Doku nachziehen
+   (QUELLEN, SPEZIFIKATION), dann die Version in `werkzeuge/fhir-validator.json` eintragen. Nie nur
+   die Nummer umstellen.
+2. **Informationsmodell geändert:** DATENMODELL 8 gegen die gemeldeten Knoten prüfen und
+   fortschreiben, dann das Abbild neu schreiben:
+   `node werkzeuge/informationsmodell-abgleichen.mjs --aktualisieren --stand JJJJ-MM-TT --quelle …`.
+   Ein Test hält Abbild und DATENMODELL 8 auf demselben Stand.
+
 ## Prüfliste vor jeder Abgabe
 
 `npm run pruefen` und `npm run build` reichen nicht: Einige Fehler zeigen sich nur in der laufenden

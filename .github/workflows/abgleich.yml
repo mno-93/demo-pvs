@@ -1,0 +1,128 @@
+# Abgleich mit den veröffentlichten Spezifikationen (ADR 0066).
+#
+# Wöchentlich und auf Abruf: Sind die FHIR-Pakete, gegen die die Demo prüft, noch die zuletzt
+# veröffentlichten (öffentliche Paket-Registry)? Wenn nicht, prüft der FHIR-Validator die Ausgaben
+# der Demo probehalber gegen die jüngsten Versionen. Dazu der Abgleich mit dem Informationsmodell
+# der Patient Summary aus dem öffentlichen CI-Build ihres Implementation Guide; dessen Adresse
+# steht nicht im Repository, sondern im Secret PS_INFORMATIONSMODELL_URL. Das Ergebnis steht auf
+# der Seite des Laufs und in einem einzigen Issue, das sich schließt, sobald nichts mehr abweicht.
+#
+# Umgestellt wird nichts automatisch: Eine neue Version heißt Spezifikation lesen, Simulator und
+# Doku nachziehen, dann eintragen (docs/ENTWICKLUNG.md, „Abgleich mit den Spezifikationen“).
+#
+# Aktionen auf Commit-Hashes wie in demo.yml.
+name: Abgleich mit den Spezifikationen
+
+on:
+  schedule:
+    # Montags früh (UTC).
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: abgleich
+  cancel-in-progress: false
+
+jobs:
+  abgleich:
+    name: Pakete, Probelauf, Informationsmodell
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VALIDATOR_VERSION: 7.0.1
+      VALIDATOR_SHA256: 1178b6a3a3fe98d9cd9545cadee505274967332466001d857e4d8bed7138a5bc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Paketversionen gegen die Registry
+        id: pakete
+        run: |
+          mkdir -p ausgabe/abgleich
+          node werkzeuge/pakete-aktuell.mjs \
+            --json ausgabe/abgleich/pakete.json \
+            --neueste ausgabe/abgleich/fhir-validator-neueste.json > ausgabe/abgleich/pakete.md
+          cat ausgabe/abgleich/pakete.md
+          echo "abweichend=$(jq '.abweichend' ausgabe/abgleich/pakete.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Informationsmodell der Patient Summary
+        env:
+          PS_INFORMATIONSMODELL_URL: ${{ secrets.PS_INFORMATIONSMODELL_URL }}
+        run: |
+          set +e
+          node werkzeuge/informationsmodell-abgleichen.mjs > ausgabe/abgleich/modell.md
+          rc=$?
+          set -e
+          cat ausgabe/abgleich/modell.md
+          if [ "$rc" -eq 1 ]; then echo abweichend > ausgabe/abgleich/modell.status; fi
+          if [ "$rc" -gt 1 ]; then exit "$rc"; fi
+
+      # Probelauf nur, wenn es neue Versionen gibt — mit denselben Schritten wie in demo.yml.
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
+        if: steps.pakete.outputs.abweichend != '0'
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Validator aus dem Cache
+        if: steps.pakete.outputs.abweichend != '0'
+        id: validator
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.fhir/validator_cli.jar
+          key: fhir-validator-${{ env.VALIDATOR_VERSION }}-${{ env.VALIDATOR_SHA256 }}
+      - name: HL7 FHIR Validator holen
+        if: steps.pakete.outputs.abweichend != '0' && steps.validator.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.fhir
+          curl -fsSL -o ~/.fhir/validator_cli.jar \
+            "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/${VALIDATOR_VERSION}/validator_cli.jar"
+      - name: Prüfsumme des Validators
+        if: steps.pakete.outputs.abweichend != '0'
+        run: echo "${VALIDATOR_SHA256}  ${HOME}/.fhir/validator_cli.jar" | sha256sum --check --strict
+      - name: Ballot-Pakete der Vorschau holen
+        if: steps.pakete.outputs.abweichend != '0'
+        run: |
+          mkdir -p "$HOME/.fhir/vorschau"
+          jq -r '.vorschau.dateien[] | [.paket, .url, .sha256] | @tsv' ausgabe/abgleich/fhir-validator-neueste.json |
+            while IFS=$'\t' read -r paket url sha; do
+              ziel="$HOME/.fhir/vorschau/${paket}.tgz"
+              curl -fsSL -o "$ziel" "$url"
+              echo "${sha}  ${ziel}" | sha256sum --check --strict
+            done
+      - name: Probelauf mit den jüngsten Versionen
+        if: steps.pakete.outputs.abweichend != '0'
+        env:
+          FHIR_VALIDATOR_KONFIG: ausgabe/abgleich/fhir-validator-neueste.json
+        run: |
+          npm ci
+          npm run build --workspace @demo-pvs/kern
+          if npm run fhir:validieren; then
+            echo bestanden > ausgabe/abgleich/validierung.status
+          else
+            echo "Fehler" > ausgabe/abgleich/validierung.status
+          fi
+
+      - name: Bericht als Issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node werkzeuge/abgleich-bericht.mjs
+
+      - name: Berichte sichern
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: abgleich
+          path: |
+            ausgabe/abgleich
+            ausgabe/fhir-validierung
+          if-no-files-found: ignore

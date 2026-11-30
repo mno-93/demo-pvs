@@ -1,0 +1,3222 @@
+{
+  "$kommentar": "Stand des Informationsmodells der Patient Summary, mit dem die Demo zuletzt abgeglichen wurde (DATENMODELL 8). Erzeugt von werkzeuge/informationsmodell-abgleichen.mjs --aktualisieren — erst nach Prüfung von DATENMODELL 8 neu schreiben, nie von Hand.",
+  "quelle": "Informationsmodell im öffentlichen CI-Build des Implementation Guide der Patient Summary",
+  "wurzel": "MIO ePA Patient Summary",
+  "stand": "2026-11-30",
+  "knoten": [
+    {
+      "pfad": "(Wurzel)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "5ea52451fcec"
+    },
+    {
+      "pfad": "Administrative Daten",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "d93694012315"
+    },
+    {
+      "pfad": "Administrative Daten › Subjekt",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "098af31e1efc"
+    },
+    {
+      "pfad": "Administrative Daten › Subjekt › TI Patient (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "e93d6f1acb5a"
+    },
+    {
+      "pfad": "Administrative Daten › Autor:in",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "4c7fb1007375"
+    },
+    {
+      "pfad": "Administrative Daten › Autor:in › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "Administrative Daten › Autor:in › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "9bf24fac67c5"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten › Patient:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a146d73e8c57"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten › Patient:in › TI Patient (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "e93d6f1acb5a"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten › Bevorzugt zu kontaktierende behandelnde Personen",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "5a0c727c6880"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten › Bevorzugt zu kontaktierende behandelnde Personen › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten › Bevorzugt zu kontaktierende behandelnde Personen › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten › Kontaktpersonen",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "9e435789ebd5"
+    },
+    {
+      "pfad": "Administrative Daten › Kontaktdaten › Kontaktpersonen › Kontaktperson (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "f14657ef9b3b"
+    },
+    {
+      "pfad": "Administrative Daten › Angaben zur Versicherung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "ec4d719799be"
+    },
+    {
+      "pfad": "Administrative Daten › Angaben zur Versicherung › Versicherungsdaten (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "f3c115740c99"
+    },
+    {
+      "pfad": "Administrative Daten › Zuletzt bearbeitet",
+      "kardinalitaet": "1..1",
+      "datentyp": "datetime",
+      "beschreibung": "92311e7482de"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "ee180d4b5afa"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Diagnosen",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "7b1c48e85db3"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Diagnosen › Aktive Diagnosen",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "e20650cc52be"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Diagnosen › Aktive Diagnosen › Diagnose (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "912f5200a39f"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Diagnosen › Vergangene Diagnosen",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "952c3f7f9c5b"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Diagnosen › Vergangene Diagnosen › Diagnose (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "912f5200a39f"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Diagnosen › Grund für Leereintrag",
+      "kardinalitaet": "wenn keine Einträge vorhanden sind : 1..1 sonst : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["vs-data-absent-reasons-reduced (required)"],
+        "codes": 5,
+        "codesPruefsumme": "85d942702418"
+      },
+      "beschreibung": "5ae19a8d55a3"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Allergien/Unverträglichkeiten",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "a356c3ca7363"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Allergien/Unverträglichkeiten › Allergie/Unverträglichkeit (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "9350a13e966b"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Allergien/Unverträglichkeiten › Grund für Leereintrag",
+      "kardinalitaet": "wenn keine Einträge vorhanden sind : 1..1 sonst : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["vs-data-absent-reasons-reduced (required)"],
+        "codes": 5,
+        "codesPruefsumme": "85d942702418"
+      },
+      "beschreibung": "5ae19a8d55a3"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Medikationen",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "de3004126b8e"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Medikationen › TI MedicationRequest dgMP (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d09d3e4970a6"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Medikationen › TI MedicationStatement dgMP (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "271942357c6e"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Medikationen › Grund für Leereintrag",
+      "kardinalitaet": "wenn keine Einträge vorhanden sind : 1..1 sonst : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["vs-data-absent-reasons-reduced (required)"],
+        "codes": 5,
+        "codesPruefsumme": "85d942702418"
+      },
+      "beschreibung": "5ae19a8d55a3"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Implantate/Geräte",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "bf6a01c90136"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Implantate/Geräte › Gerätenutzung (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "01529957b4d4"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Implantate/Geräte › Grund für Leereintrag",
+      "kardinalitaet": "wenn keine Einträge vorhanden sind : 1..1 sonst : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["vs-data-absent-reasons-reduced (required)"],
+        "codes": 5,
+        "codesPruefsumme": "85d942702418"
+      },
+      "beschreibung": "5ae19a8d55a3"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Prozeduren",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "0104e2518106"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Prozeduren › Prozedur (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "5e1b23fb28cb"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Prozeduren › Grund für Leereintrag",
+      "kardinalitaet": "wenn keine Einträge vorhanden sind : 1..1 sonst : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["vs-data-absent-reasons-reduced (required)"],
+        "codes": 5,
+        "codesPruefsumme": "85d942702418"
+      },
+      "beschreibung": "5ae19a8d55a3"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Impfungen/Prophylaxen",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "d7ee45816863"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Impfungen/Prophylaxen › Impfung (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d640f6115efe"
+    },
+    {
+      "pfad": "Verpflichtende Inhalte › Impfungen/Prophylaxen › Grund für Leereintrag",
+      "kardinalitaet": "wenn keine Einträge vorhanden sind : 1..1 sonst : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["vs-data-absent-reasons-reduced (required)"],
+        "codes": 5,
+        "codesPruefsumme": "85d942702418"
+      },
+      "beschreibung": "5ae19a8d55a3"
+    },
+    {
+      "pfad": "Optionale Inhalte",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "43ceca7f6cce"
+    },
+    {
+      "pfad": "Optionale Inhalte › Schwangerschaftshistorie (Schwangerschaftsanamnese)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d2c2f947a834"
+    },
+    {
+      "pfad": "Optionale Inhalte › Schwangerschaftshistorie (Schwangerschaftsanamnese) › Schwangerschaftsstatus (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "94d1e023f4fa"
+    },
+    {
+      "pfad": "Optionale Inhalte › Schwangerschaftshistorie (Schwangerschaftsanamnese) › Geschätzter Entbindungstermin (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "f1fc752347ea"
+    },
+    {
+      "pfad": "Optionale Inhalte › Schwangerschaftshistorie (Schwangerschaftsanamnese) › Stillzeitstatus (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "fd381eac8c4f"
+    },
+    {
+      "pfad": "Optionale Inhalte › Schwangerschaftshistorie (Schwangerschaftsanamnese) › Vorausgegangene Schwangerschaft (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "5a858b811c8f"
+    },
+    {
+      "pfad": "Optionale Inhalte › Diagnostische Resultate",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "13a1550c4cf4"
+    },
+    {
+      "pfad": "Optionale Inhalte › Diagnostische Resultate › Laborbefund (dgLP) (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "6ebf479d2011"
+    },
+    {
+      "pfad": "Optionale Inhalte › Diagnostische Resultate › Befund/Bericht (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "252354def509"
+    },
+    {
+      "pfad": "Optionale Inhalte › Diagnostische Resultate › Dokumentenverweis/Anhang (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d0e06f0339ca"
+    },
+    {
+      "pfad": "Optionale Inhalte › Diagnostische Resultate › Vitalzeichen und Körpermaße (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "9eaf2326a773"
+    },
+    {
+      "pfad": "Optionale Inhalte › Funktionszustand",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "91e365174054"
+    },
+    {
+      "pfad": "Optionale Inhalte › Funktionszustand › Diagnose (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "912f5200a39f"
+    },
+    {
+      "pfad": "Optionale Inhalte › Funktionszustand › Funktionsbeurteilung (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "28b8e87dd143"
+    },
+    {
+      "pfad": "Optionale Inhalte › Medizinische Warnungen",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "0d9ef4b150e8"
+    },
+    {
+      "pfad": "Optionale Inhalte › Medizinische Warnungen › Medizinische Warnung (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "49ff305665fe"
+    },
+    {
+      "pfad": "Optionale Inhalte › Anamnese aus Patientensicht",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "388451d82679"
+    },
+    {
+      "pfad": "Optionale Inhalte › Anamnese aus Patientensicht › Anamnese-Eintrag (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "5d3b9924c777"
+    },
+    {
+      "pfad": "Optionale Inhalte › Sozialanamnese",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "557cb664065b"
+    },
+    {
+      "pfad": "Optionale Inhalte › Sozialanamnese › Sozialanamnese-Eintrag (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "6d38915f86d8"
+    },
+    {
+      "pfad": "Optionale Inhalte › Reiseanamnese",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "5a259e449d1c"
+    },
+    {
+      "pfad": "Optionale Inhalte › Reiseanamnese › Reiseanamnese-Eintrag (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "15838e33fe2a"
+    },
+    {
+      "pfad": "Optionale Inhalte › Versorgungsplan",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "00419739fa41"
+    },
+    {
+      "pfad": "Optionale Inhalte › Versorgungsplan › Versorgungsplan-Eintrag (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "2a75f681cf6c"
+    },
+    {
+      "pfad": "Optionale Inhalte › Persönliche Erklärungen",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "c3a686498b84"
+    },
+    {
+      "pfad": "Optionale Inhalte › Persönliche Erklärungen › Persönliche Erklärung (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "49b8de892754"
+    },
+    {
+      "pfad": "(Wurzel) [2]",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "6c6ed008a245"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "8cd8cc335dd6"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › TI Patient",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "661203b79169"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › TI Practitioner",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "be56b9e831e6"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › TI PractitionerRole",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b6238a39c3c8"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › TI Organization",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "46c14983b3d8"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › TI Medication dgMP",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d346a151a90a"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › TI MedicationRequest dgMP",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "65997570dc4c"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › TI MedicationStatement dgMP",
+      "kardinalitaet": "",
+      "datentyp": "",
+      "beschreibung": "2692da731c44"
+    },
+    {
+      "pfad": "Profile im ePA-Datenraum › Laborbefund (dgLP)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "711205a7f8dc"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "3847182d931f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b3d23c474225"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Typ",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["AllergyIntoleranceType (required)"],
+        "codes": 2,
+        "codesPruefsumme": "7b19ef52cf11"
+      },
+      "beschreibung": "c3b6db1764a4"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Substanz - Code/Bezeichnung",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "180d007b2a5b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Substanz - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Substanz - Code/Bezeichnung › Code-Auswahl › SNOMED-CT® Code",
+      "kardinalitaet": "wenn kein EMA SPOR SMS Code vorhanden : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_MIO_VS_AusloesendeSubstanzen (extensible)"],
+        "codes": 197,
+        "codesPruefsumme": "19440cd55a45"
+      },
+      "beschreibung": "fe7f36b4b005"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Substanz - Code/Bezeichnung › Code-Auswahl › EMA SPOR SMS - Code",
+      "kardinalitaet": "wenn kein SNOMED-CT-Code vorhanden : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "beschreibung": "2acac198135e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Substanz - Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Substanz - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "5a2cb095a854"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Wirkstoffkategorie",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["AllergyIntoleranceCategory (required)"],
+        "codes": 4,
+        "codesPruefsumme": "e491e710720d"
+      },
+      "beschreibung": "8f1e618f2fe2"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinischer Status",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["AllergyIntoleranceClinicalStatusCodes (required)"],
+        "codes": 3,
+        "codesPruefsumme": "36cff66f74ef"
+      },
+      "beschreibung": "547aeb8070cf"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6e44d171e419"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6f5413499d5f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Datum/Zeit",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "7c35452d27ed"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "860050c0c3cf"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Zeitspanne › Beginn der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "bb50d4873922"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Zeitspanne › Ende der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "be489c725338"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Alter",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "e437ac69baa7"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Alter › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "a14180415fae"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Alter › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "2cf39e264bc8"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "458cb75a5678"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Altersspanne › Beginn der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "748c31707dd5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Altersspanne › Beginn der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "ff178c41897c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Altersspanne › Beginn der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "91ed7464fdd1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Altersspanne › Ende der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "c2d8d4bfa2c0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Altersspanne › Ende der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "8b868a91368d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Altersspanne › Ende der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "73df88d9d401"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Lebensphase",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Stage_Life (required)"],
+        "codes": 8,
+        "codesPruefsumme": "554505a8dc09"
+      },
+      "beschreibung": "be288ba3e138"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › von › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "2dac00d1767e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "4108b802af1e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Datum/Zeit",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "b9fc1e2a3662"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "5217d0a87b54"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Zeitspanne › Beginn der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "bb50d4873922"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Zeitspanne › Ende der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "be489c725338"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Alter",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "dfc0c9a55e6a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Alter › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "b42443a96551"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Alter › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "d70c053b45f3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "0e0c4ef153b5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Altersspanne › Beginn der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "748c31707dd5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Altersspanne › Beginn der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "1ea86e1c50ed"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Altersspanne › Beginn der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "91ed7464fdd1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Altersspanne › Ende der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "c2d8d4bfa2c0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Altersspanne › Ende der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "97041e62d9e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Altersspanne › Ende der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "8b868a91368d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Lebensphase",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Stage_Life (required)"],
+        "codes": 8,
+        "codesPruefsumme": "554505a8dc09"
+      },
+      "beschreibung": "5219aeb9b864"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Klinisch relevanter Zeitraum › bis › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "2dac00d1767e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Gewissheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["AllergyIntoleranceVerificationStatusCodes (required)"],
+        "codes": 4,
+        "codesPruefsumme": "f1a6713f7d15"
+      },
+      "beschreibung": "2bfa09eafdfc"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Kritikalität",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["AllergyIntoleranceCriticality (required)"],
+        "codes": 3,
+        "codesPruefsumme": "776e8e2e9bb7"
+      },
+      "beschreibung": "213e6358b280"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "158b048df788"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Spezifische Substanz - Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "ec263cc0b947"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Spezifische Substanz - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Spezifische Substanz - Code/Bezeichnung › Code-Auswahl › SNOMED-CT® Code",
+      "kardinalitaet": "wenn kein EMA-SPOR-SMS-Code vorhanden : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_MIO_VS_AusloesendeSubstanzen (extensible)"],
+        "codes": 197,
+        "codesPruefsumme": "19440cd55a45"
+      },
+      "beschreibung": "fe7f36b4b005"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Spezifische Substanz - Code/Bezeichnung › Code-Auswahl › EMA SPOR SMS - Code",
+      "kardinalitaet": "wenn kein SNOMED-CT-Code vorhanden : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "beschreibung": "2acac198135e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Spezifische Substanz - Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Spezifische Substanz - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "5a2cb095a854"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Manifestation - Code/Bezeichnung",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "4aa4e0f0f914"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Manifestation - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Manifestation - Code/Bezeichnung › Code-Auswahl › SNOMED CT®-Code",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_MIO_VS_Manifestation (extensible)"],
+        "codes": 41,
+        "codesPruefsumme": "f5b59614dcaa"
+      },
+      "beschreibung": "a883ca87a001"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Manifestation - Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Manifestation - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Schweregrad",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["AllergyIntoleranceSeverity (required)"],
+        "codes": 3,
+        "codesPruefsumme": "0e46181a964a"
+      },
+      "beschreibung": "079e3a46a715"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Ereignisdatum der Reaktion",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "46ee265e40a2"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Zeitliche Latenz der Reaktion",
+      "kardinalitaet": "0..1",
+      "datentyp": "duration",
+      "beschreibung": "0fccb6ded8cd"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Expositionsweg - Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "f01e99afb490"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Expositionsweg - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Expositionsweg - Code/Bezeichnung › Code-Auswahl › SNOMED CT®-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["http://snomed.info/sct"],
+        "codes": 63,
+        "codesPruefsumme": "89b817c19ffc"
+      },
+      "beschreibung": "fe7f36b4b005"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Expositionsweg - Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Reaktion › Expositionsweg - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "2b6a600dc2ee"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Dokumentierende Person - Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "de36df0562a1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Dokumentierende Person - Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Dokumentierende Person - Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Dokumentierende Person - Referenz › TI Patient (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "e93d6f1acb5a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Feststellende Person - Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d1798bd708a3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Feststellende Person - Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Feststellende Person - Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Beteiligte Personen › Feststellende Person - Referenz › TI Patient (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "e93d6f1acb5a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "00175e7e5746"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz › Autor:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "1fa13562b6d1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz › Autor:in › Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6ba2ac2ac6e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz › Autor:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz › Autor:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz › Autor:in › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ea6f1c58538e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz › Zeitpunkt der Erstellung",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "aad8f1a8d095"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Allergie/Unverträglichkeit › Notiz › Text",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "7ced1c060c0c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › AMTS-rZI (weitere)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "ef06efbf11bc"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › AMTS-rZI (weitere) › Körpergewicht",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "8abf43b0d7a5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › AMTS-rZI (weitere) › Körperlänge/Körpergröße",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "c964b8d6e1df"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › AMTS-rZI (weitere) › Schwangerschaftsstatus",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "783be8155e14"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › AMTS-rZI (weitere) › Geschätzter Entbindungstermin",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "8a8015d00ead"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › AMTS-rZI (weitere) › Stillzeitstatus",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "ef9e5a0afc56"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "227fc9d0f9e3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Kategorie - Code/Bezeichnung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "dbbb8d5997d6"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Kategorie - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "6cd43c2f470e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Kategorie - Code/Bezeichnung › Code-Auswahl › SNOMED-CT-Code",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "beschreibung": "4209ec9e198b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Kategorie - Code/Bezeichnung › Code-Auswahl › HL7 FHIR ConditionCategory Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ConditionCategoryCodes (required)"],
+        "codes": 2,
+        "codesPruefsumme": "1e687b0e295b"
+      },
+      "beschreibung": "aea0c12a731b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Kategorie - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "0268cbd4c826"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "2f7848a15af0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › ICD-10-GM-Code",
+      "kardinalitaet": "wenn weder SNOMED-CT-Code noch ORPHANET-Code vorhanden : 1..1 sonst : 0..1",
+      "datentyp": "",
+      "beschreibung": "20cd413439c8"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › ICD-10-GM-Code › Diagnosecode",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "beschreibung": "94a58cabb944"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › ICD-10-GM-Code › Codierungskennzeichen",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "beschreibung": "95a917aede81"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › ICD-10-GM-Code › ICD-Diagnosesicherheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "beschreibung": "1d3a65c32f55"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › ICD-10-GM-Code › ICD-Seitenlokalisation",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "beschreibung": "0deb3a8cbbc9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › ALPHA-ID-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "beschreibung": "8e8efc74c2cb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › SNOMED CT®-Code",
+      "kardinalitaet": "wenn weder ICD-10-GM-Code noch ORPHANET-Code vorhanden : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Diagnosis_SNOMED_CT (required)"],
+        "codes": 3,
+        "codesPruefsumme": "0e0348bb7c9b"
+      },
+      "beschreibung": "902cc1113e76"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › ORPHANET-Code",
+      "kardinalitaet": "wenn weder SNOMED-CT-Code noch ICD-10-GM-Code vorhanden : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "beschreibung": "f10a8e65d9d5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Codierung Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinischer Status",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ConditionClinicalStatusCodes (required)"],
+        "codes": 6,
+        "codesPruefsumme": "b68144f9f415"
+      },
+      "beschreibung": "d1010b0ed8ab"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "fa5b8ee16941"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6f5413499d5f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Datum/Zeit",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "725a74bcf4a0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "dd0b5ccc0464"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Zeitspanne › Beginn der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "bb50d4873922"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Zeitspanne › Ende der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "be489c725338"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Alter",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "3ec3a3553a44"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Alter › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "a14180415fae"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Alter › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "49f0484cfa56"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "eceb5657dc66"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Altersspanne › Beginn der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "748c31707dd5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Altersspanne › Beginn der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "ff178c41897c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Altersspanne › Beginn der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "91ed7464fdd1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Altersspanne › Ende der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "c2d8d4bfa2c0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Altersspanne › Ende der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "8b868a91368d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Altersspanne › Ende der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "73df88d9d401"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Lebensphase",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Stage_Life (required)"],
+        "codes": 8,
+        "codesPruefsumme": "554505a8dc09"
+      },
+      "beschreibung": "882835f5eb03"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › von › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d13c479b5709"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d6db5e7bd411"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Datum/Zeit",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "8e08553b4395"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "5217d0a87b54"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Zeitspanne › Beginn der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "bb50d4873922"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Zeitspanne › Ende der Zeitspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "be489c725338"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Alter",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "f3d4a2c8fa8c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Alter › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "ee7569041d28"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Alter › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "1724c1da362b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d7ce5f9073bd"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Altersspanne › Beginn der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "748c31707dd5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Altersspanne › Beginn der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "1ea86e1c50ed"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Altersspanne › Beginn der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "91ed7464fdd1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Altersspanne › Ende der Altersspanne",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "c2d8d4bfa2c0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Altersspanne › Ende der Altersspanne › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "97041e62d9e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Altersspanne › Ende der Altersspanne › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "8b868a91368d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Lebensphase",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Stage_Life (required)"],
+        "codes": 8,
+        "codesPruefsumme": "554505a8dc09"
+      },
+      "beschreibung": "4a05ed726dc5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Klinisch relevanter Zeitraum › bis › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "50d881b85d10"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Diagnosesicherheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ConditionVerificationStatus (required)"],
+        "codes": 6,
+        "codesPruefsumme": "44c33cb6efb9"
+      },
+      "beschreibung": "fc308d80a2de"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Schweregrad - SNOMED CT®-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["http://snomed.info/sct"],
+        "codes": 3,
+        "codesPruefsumme": "bb88fdad5f31"
+      },
+      "beschreibung": "c49cfcd4c324"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Körperstelle",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "cda0ba4a8672"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Körperstelle › Referenz auf Körperstruktur",
+      "kardinalitaet": "Wenn Körperstelle keinen Code oder Freitext hat : 0..1 Wenn Körperstelle Code oder Freitext hat : 0..0",
+      "datentyp": "",
+      "beschreibung": "0a1bb1179d4f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Körperstelle › Referenz auf Körperstruktur › Körperstruktur (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "c44da269be45"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Körperstelle › SNOMED CT®-Code",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["SNOMEDCTBodyStructures (required)"],
+        "codes": 1,
+        "codesPruefsumme": "19e2ef6c94ab"
+      },
+      "beschreibung": "9aca9edcbda3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Körperstelle › Bezeichnung",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "336412ab79c4"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Klassifikationstyp Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a1561bd79204"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Klassifikationstyp Code/Bezeichnung › SNOMED-CT Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ConditionStageType (example)"],
+        "codes": 1,
+        "codesPruefsumme": "01ce0ebbaa55"
+      },
+      "beschreibung": "e45b602369d0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Klassifikationstyp Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ae103164109a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Stadium Wert Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "2c8511e85935"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Stadium Wert Code/Bezeichnung › SNOMED CT-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ConditionStage (example)"],
+        "codes": 11,
+        "codesPruefsumme": "524c344d0713"
+      },
+      "beschreibung": "8ceb1a664a3c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Stadium Wert Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "4bb835350923"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Referenz detaillierte Einstufung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d98e24a1a923"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Referenz detaillierte Einstufung › Befund/Bericht (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "252354def509"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Stadium › Referenz detaillierte Einstufung › [beliebige Observation in der ePA]",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "647331525e86"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Feststellungsdatum",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "0143551e5568"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Dokumentationsdatum",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "002e106837cf"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "7eb680634277"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Fachliche:r Ansprechpartner:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "339c77e6795b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Fachliche:r Ansprechpartner:in › Rolle",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "beschreibung": "ef14e6fb52d5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Fachliche:r Ansprechpartner:in › Referenz",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "b3e24b0a03b8"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Fachliche:r Ansprechpartner:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Fachliche:r Ansprechpartner:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Feststellende Person - Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d1798bd708a3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Feststellende Person - Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Feststellende Person - Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Dokumentierende Person - Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "de36df0562a1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Dokumentierende Person - Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Dokumentierende Person - Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Beteiligte Personen › Dokumentierende Person - Referenz › TI Patient (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "e93d6f1acb5a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Externe Referenzen",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "717d02a8d929"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Externe Referenzen › Dokumentenverweis/Anhang (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d0e06f0339ca"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b3948ea402e1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz › Autor:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "1fa13562b6d1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz › Autor:in › Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "3a7aab68c46c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz › Autor:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz › Autor:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz › Autor:in › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ea6f1c58538e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz › Zeitpunkt der Erstellung",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "aad8f1a8d095"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Diagnose › Notiz › Text",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "7ced1c060c0c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Dokumentenverweis/Anhang",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "128474df5a48"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d9908960d7b9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Typ - Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "bcb2eafd88aa"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Typ - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Typ - Code/Bezeichnung › Code-Auswahl › SNOMED CT®-Code",
+      "kardinalitaet": "wenn kein EMDN-Code angegeben ist : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Device_SNOMED_CT (required)"],
+        "codes": 1,
+        "codesPruefsumme": "17bacc4d8d55"
+      },
+      "beschreibung": "74851b8c9750"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Typ - Code/Bezeichnung › Code-Auswahl › EMDN-Code",
+      "kardinalitaet": "wenn kein SNOMED CT®-Code angegeben ist : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "beschreibung": "514334831e31"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Typ - Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Typ - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Name des Gerätes",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "0eecb0b413c9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Name des Gerätes › Name",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "95b8e63f8e9a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Name des Gerätes › Typ",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["DeviceNameType (required)"],
+        "codes": 6,
+        "codesPruefsumme": "62dbd4dc27da"
+      },
+      "beschreibung": "d92f0f7cbff5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › UDI",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "d1b16fe983e5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › UDI › UDI-DI",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "3d14a55c4370"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › UDI › UDI-PI",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "7a9450f47b1a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Produktnummern",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "c850402a90df"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Produktnummern › Modellnummer",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "96c254d2a1f8"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Produktnummern › Seriennummer",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "9241a228daf0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Produktnummern › Chargennummer",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "0ffdea864166"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Hersteller",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "d3d9505142b3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Herstellungsdatum",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "ea7b4170ba1f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Haltbarkeitsdatum",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "92dedef48aa6"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Version",
+      "kardinalitaet": "0..*",
+      "datentyp": "string",
+      "beschreibung": "ea73008761f0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b3948ea402e1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz › Autor:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "1fa13562b6d1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz › Autor:in › Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6ba2ac2ac6e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz › Autor:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz › Autor:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz › Autor:in › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ea6f1c58538e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz › Zeitpunkt der Erstellung",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "aad8f1a8d095"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerät › Notiz › Text",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "7ced1c060c0c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "5975248e0feb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Status",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["DeviceUseStatementStatus (required)"],
+        "codes": 6,
+        "codesPruefsumme": "31ca9fd6b401"
+      },
+      "beschreibung": "2970b3184fc6"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Nutzungszeitraum",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "e93171f8e377"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Nutzungszeitraum › von",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "e1b378448cfb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Nutzungszeitraum › bis",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "a5a4762a0ec0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Körperstelle",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "b489c1291d50"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Körperstelle › Referenz auf Körperstruktur",
+      "kardinalitaet": "Wenn Körperstelle keinen Code oder Freitext hat : 0..1 Wenn Körperstelle Code oder Freitext hat : 0..0",
+      "datentyp": "",
+      "beschreibung": "0a1bb1179d4f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Körperstelle › Referenz auf Körperstruktur › Körperstruktur (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "c44da269be45"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Körperstelle › SNOMED CT®-Code",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["SNOMEDCTBodyStructures (example)"],
+        "codes": 1,
+        "codesPruefsumme": "19e2ef6c94ab"
+      },
+      "beschreibung": "c7e0baf0b23d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Körperstelle › Bezeichnung",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Grund der Nutzung - Referenz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "e1a6c827544e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Grund der Nutzung - Referenz › Diagnose (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "912f5200a39f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Referenz auf das Gerät",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "aaf10bd730cc"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Referenz auf das Gerät › Gerät (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "e47605e7fae3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b3948ea402e1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz › Autor:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "1fa13562b6d1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz › Autor:in › Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6ba2ac2ac6e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz › Autor:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz › Autor:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz › Autor:in › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ea6f1c58538e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz › Zeitpunkt der Erstellung",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "aad8f1a8d095"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Gerätenutzung › Notiz › Text",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "7ced1c060c0c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "08b867951e96"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Status",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ImmunizationStatusCodes (required)"],
+        "codes": 2,
+        "codesPruefsumme": "153e7584cb62"
+      },
+      "beschreibung": "792799fb2fba"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Zielerkrankung - Code/Bezeichnung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "13630422c132"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Zielerkrankung - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "9a2e9fd8e4d0"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Zielerkrankung - Code/Bezeichnung › Code-Auswahl › SNOMED-CT-Code",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "beschreibung": "6ec2e47a2f06"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Zielerkrankung - Code/Bezeichnung › Code-Auswahl › Code aus einem Code-System",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "0ca12589a160"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Zielerkrankung - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "02569934567a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfstoff - Code/Bezeichnung",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "b6001fd0575d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfstoff - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "648a0ae7deef"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfstoff - Code/Bezeichnung › Code-Auswahl › SNOMED-CT-Code",
+      "kardinalitaet": "wenn kein ATC-Code vorhanden ist : 1..1 sonst : 0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["VaccinesUvIps (required)"],
+        "codes": 2,
+        "codesPruefsumme": "ffc6ba4359d1"
+      },
+      "beschreibung": "b427a41d8231"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfstoff - Code/Bezeichnung › Code-Auswahl › ATC-Code",
+      "kardinalitaet": "Wenn kein SNOMED-CT-Code vorhanden ist : 1..1 Sonst : 0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["VaccinesWhoAtcUvIps (required)"],
+        "codes": 1,
+        "codesPruefsumme": "3a0c4f0128cc"
+      },
+      "beschreibung": "a6af3bd65dcf"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfstoff - Code/Bezeichnung › Code-Auswahl › Code aus einem Code-System",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "c6ba68c3af93"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfstoff - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "d7d1acbb7dd2"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Verabreichtes Produkt - Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "4dd8adad3b40"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Verabreichtes Produkt - Referenz › TI Medication dgMP (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "458fd307326d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfzeitpunkt",
+      "kardinalitaet": "1..1",
+      "datentyp": "datetime",
+      "beschreibung": "748f13125ab9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Verantwortliche Einrichtung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "16c8329121e7"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Verantwortliche Einrichtung › TI Organization (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "b3bb969154e8"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfende Person",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "bd4f0e54e505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfende Person › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Impfende Person › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "66cbee0eb0fe"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz › Autor:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "1fa13562b6d1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz › Autor:in › Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6ba2ac2ac6e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz › Autor:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz › Autor:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz › Autor:in › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ea6f1c58538e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz › Zeitpunkt der Erstellung",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "aad8f1a8d095"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Impfung › Notiz › Text",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "7ced1c060c0c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "9ec4cea8cd3d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Körperstelle Code/Bezeichnung",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "8d6e9aced118"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Körperstelle Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["SNOMEDCTBodyStructures (preferred)"],
+        "codes": 1,
+        "codesPruefsumme": "19e2ef6c94ab"
+      },
+      "beschreibung": "d5fe6d15da7b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Körperstelle Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "0f4e96983842"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Lateralität Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d8c01431369e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Lateralität Code/Bezeichnung › SNOMED  CT®-Code",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["http://snomed.info/sct"],
+        "codes": 3,
+        "codesPruefsumme": "565010ef281c"
+      },
+      "beschreibung": "cb8983855729"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Lateralität Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "b50702efd876"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Lokalisation Code/Bezeichnung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "867a52ffdb3c"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Lokalisation Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["http://snomed.info/sct"],
+        "codes": 28,
+        "codesPruefsumme": "a41afd1046ef"
+      },
+      "beschreibung": "5db656884a2d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Lokalisation Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "e80b0534ad48"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Uhrzeigerposition Code/Bezeichnung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "03ff51fffe9a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Uhrzeigerposition Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["BodystructureBodyLandmarkClockFacePosition (preferred)"],
+        "codes": 12,
+        "codesPruefsumme": "cbd2944fee93"
+      },
+      "beschreibung": "5d47a337ba82"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Uhrzeigerposition Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "dd1cda42a1fd"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Morphologie Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "9e81f66348b4"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Morphologie Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["SNOMEDCTMorphologicAbnormalities (preferred)"],
+        "codes": 1,
+        "codesPruefsumme": "b79084567cc0"
+      },
+      "beschreibung": "e3f2a118c55b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Morphologie Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "cc548cd39ada"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Körperstruktur › Ergänzende Angaben",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "03be0639a588"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "de280c2df63e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Status",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["FlagStatus (required)"],
+        "codes": 3,
+        "codesPruefsumme": "24121ad6a263"
+      },
+      "beschreibung": "2c63b5e8b683"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Warnung - Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "37ab3b94ab2b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Warnung - Code/Bezeichnung › Code aus einem Code-System",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "beschreibung": "930305b5a85d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Warnung - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Beschreibung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "163ce02e0db8"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Priorität",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["FlagPriorityCodes (required)"],
+        "codes": 4,
+        "codesPruefsumme": "2af050ad6e6d"
+      },
+      "beschreibung": "19fe3e5dd087"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Zeitraum",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "893e40e33a7f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Zeitraum › von",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "bc6a36585cb7"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Zeitraum › bis",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "f1191d33801e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Referenz auf anderen Eintrag",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "97a583a4f076"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Medizinische Warnung › Referenz auf anderen Eintrag › ePA ePS Profile (in Erarbeitung) (Referenz)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "f3cb29b6fed9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Persönliche Erklärung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "0db418e8a80b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Persönliche Erklärung › Art der Erkärung",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_MIO_PS_Health_care_proxy_Type (preferred)"],
+        "codes": 3,
+        "codesPruefsumme": "d48b3bf0fe39"
+      },
+      "beschreibung": "7dbfd9c37436"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Persönliche Erklärung › Status der Erklärung",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ConsentState (required)"],
+        "codes": 6,
+        "codesPruefsumme": "6bab829b7bab"
+      },
+      "beschreibung": "3b4c186754aa"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Persönliche Erklärung › Letzte Aktualisierung",
+      "kardinalitaet": "0..1",
+      "datentyp": "date",
+      "beschreibung": "beff596d9fce"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Persönliche Erklärung › Beschreibung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "9e6350e898b1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Persönliche Erklärung › Dokumenten-Anhang",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "f51cd963466e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Persönliche Erklärung › Dokumenten-Anhang › Dokumentenverweis/Anhang (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "d0e06f0339ca"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "3106338afb86"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Status",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["EventStatus (required)"],
+        "codes": 8,
+        "codesPruefsumme": "fda135095572"
+      },
+      "beschreibung": "ed0658f2984f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Statusgrund - Code/Bezeichnung",
+      "kardinalitaet": "Wenn Status = \"not-done\" : 0..1 Sonst : 0..0",
+      "datentyp": "",
+      "beschreibung": "035a6a344b6b"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Statusgrund - Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ProcedureNotPerformedReason_SNOMED_CT (preferred)"],
+        "codes": 8,
+        "codesPruefsumme": "f86262b69f46"
+      },
+      "beschreibung": "783538722831"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Statusgrund - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Kategorie - Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "c6023ea844b7"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Kategorie - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Kategorie - Code/Bezeichnung › Code-Auswahl › SNOMED CT®-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Procedure_Categories_SNOMED_CT (extensible)"],
+        "codes": 6,
+        "codesPruefsumme": "5071ee469326"
+      },
+      "beschreibung": "d2e01f4fd0d3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Kategorie - Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Kategorie - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "f4a33bc5a073"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "1..*",
+      "datentyp": "",
+      "beschreibung": "bb018a8a4505"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung › Code-Auswahl › SNOMED CT®-Code",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Procedure_SNOMED_CT (required)"],
+        "codes": 1,
+        "codesPruefsumme": "e4770166e9de"
+      },
+      "beschreibung": "26766225010e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung › Code-Auswahl › OPS-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "045d032e9572"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung › Code-Auswahl › OPS-Code › OPS-Prozedurencode",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "beschreibung": "6e2057669a20"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung › Code-Auswahl › OPS-Code › OPS-Seitenlokalisation",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "beschreibung": "9a3a0e037692"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung › Code-Auswahl › Code aus einem anderen Codesystem",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "fc88fc69f7fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Prozedur - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "8f08d1928e6a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Zeitpunkt",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "83f44eb4952d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Zeitraum",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "ce2f2ee234c5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Zeitraum › von",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "0510a16a2488"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Zeitraum › bis",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "0510a16a2488"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Alter",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "ed79e3b5d707"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Alter › Wert",
+      "kardinalitaet": "0..1",
+      "datentyp": "quantity",
+      "beschreibung": "2c9e635dcd36"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Alter › Einheit",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["CommonUCUMCodesForAge (required)"],
+        "codes": 6,
+        "codesPruefsumme": "1e1c22e49301"
+      },
+      "beschreibung": "c1e9ccb7f9c9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Lebensphase",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["KBV_VS_Base_Stage_Life (required)"],
+        "codes": 8,
+        "codesPruefsumme": "554505a8dc09"
+      },
+      "beschreibung": "f7cf7ba3602a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführung: Zeitangabe-Auswahl › Freitext Durchführungsdatum",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "1f5c8085c625"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Dokumentationsdatum",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "3534afb3604f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführende Person/Einrichtung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "f4eae53737f6"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführende Person/Einrichtung › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführende Person/Einrichtung › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Durchführende Person/Einrichtung › TI Organization (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "b3bb969154e8"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Dokumentierende Person",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a78ccd6eee3d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Dokumentierende Person › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Dokumentierende Person › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Begründung - Referenz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "891cbef3c2fb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Begründung - Referenz › Diagnose (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "912f5200a39f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Körperstelle",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "f9375a216ebb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Körperstelle › Referenz auf Körperstruktur",
+      "kardinalitaet": "Wenn Körperstelle keinen Code oder Freitext hat : 0..1 Wenn Körperstelle Code oder Freitext hat : 0..0",
+      "datentyp": "",
+      "beschreibung": "0a1bb1179d4f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Körperstelle › Referenz auf Körperstruktur › Körperstruktur (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "c44da269be45"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Körperstelle › SNOMED CT®-Code",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["SNOMEDCTBodyStructures (required)"],
+        "codes": 1,
+        "codesPruefsumme": "19e2ef6c94ab"
+      },
+      "beschreibung": "43924798a061"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Körperstelle › Bezeichnung",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Outcome Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "8940ffa3256e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Outcome Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ProcedureOutcomeCodesSNOMEDCT (preferred)"],
+        "codes": 3,
+        "codesPruefsumme": "71a2464ef1ad"
+      },
+      "beschreibung": "032e068ff429"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Outcome Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Komplikationen",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "cc5988f15598"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Komplikationen › Code/Bezeichnung",
+      "kardinalitaet": "wenn keine Referenz angegeben ist : 1..1 wenn eine Referenz angegeben ist : 0..0",
+      "datentyp": "",
+      "beschreibung": "b7687fc764aa"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Komplikationen › Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "1..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["Condition_Problem_DiagnosisCodes (required)"],
+        "codes": 1,
+        "codesPruefsumme": "0b0917581ebe"
+      },
+      "beschreibung": "1184c668408a"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Komplikationen › Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Komplikationen › Referenz",
+      "kardinalitaet": "wenn kein Code/Bezeichnung angegeben ist : 1..1 wenn Code/Bezeichnung angegeben ist : 0..0",
+      "datentyp": "",
+      "beschreibung": "a4eb84a86141"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Komplikationen › Referenz › Diagnose (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "912f5200a39f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Betroffene Geräte",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "f868bd79c6a5"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Betroffene Geräte › Durchgeführte Handlung - Code/Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "47a23add8880"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Betroffene Geräte › Durchgeführte Handlung - Code/Bezeichnung › SNOMED CT®-Code",
+      "kardinalitaet": "0..1",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["ProcedureDeviceActionCodes (preferred)"],
+        "codes": 1,
+        "codesPruefsumme": "24a9f29b3f7f"
+      },
+      "beschreibung": "247e11f36561"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Betroffene Geräte › Durchgeführte Handlung - Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Betroffene Geräte › Referenz auf Gerät",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "00c80ddd2775"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Betroffene Geräte › Referenz auf Gerät › Gerät (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "e47605e7fae3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Verwendete Geräte",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "46524cfba59f"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Verwendete Geräte › Gerät (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "e47605e7fae3"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b3948ea402e1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz › Autor:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "1fa13562b6d1"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz › Autor:in › Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6ba2ac2ac6e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz › Autor:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz › Autor:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz › Autor:in › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ea6f1c58538e"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz › Zeitpunkt der Erstellung",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "aad8f1a8d095"
+    },
+    {
+      "pfad": "ePA ePS Profile (in Erarbeitung) › Prozedur › Notiz › Text",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "7ced1c060c0c"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog)",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "f893ffdc76b0"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Anamnese-Eintrag",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "e5f5765918f1"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Befund/Bericht",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b635586e6d02"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Funktionsbeurteilung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "7137facac2f4"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Kontaktperson",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "bdb4c7bcee18"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Reiseanamnese-Eintrag",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "45cba61bbcea"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Sozialanamnese-Eintrag",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "c155c4b289de"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Versicherungsdaten",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "01afd0bcd901"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Versorgungsplan-Eintrag",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "7b5317c3a309"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Vitalzeichen und Körpermaße",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "417d9e0d47e9"
+    },
+    {
+      "pfad": "ePA ePS Profile (Backlog) › Vorausgegangene Schwangerschaft",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "f35f19551ebc"
+    },
+    {
+      "pfad": "(Wurzel) [3]",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "8f31cc66cf0c"
+    },
+    {
+      "pfad": "Code/Bezeichnung",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b1935b8953a2"
+    },
+    {
+      "pfad": "Code/Bezeichnung › Code-Auswahl",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "9a2e9fd8e4d0"
+    },
+    {
+      "pfad": "Code/Bezeichnung › Code-Auswahl › Code aus einem Code-System",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "beschreibung": "930305b5a85d"
+    },
+    {
+      "pfad": "Code/Bezeichnung › Bezeichnung",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "Grund für Leereintrag",
+      "kardinalitaet": "0..*",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["vs-data-absent-reasons-reduced (required)"],
+        "codes": 5,
+        "codesPruefsumme": "85d942702418"
+      },
+      "beschreibung": "5ae19a8d55a3"
+    },
+    {
+      "pfad": "Körperstelle",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "bd37fde4ab81"
+    },
+    {
+      "pfad": "Körperstelle › Referenz auf Körperstruktur",
+      "kardinalitaet": "Wenn Körperstelle keinen Code oder Freitext hat : 0..1 Wenn Körperstelle Code oder Freitext hat : 0..0",
+      "datentyp": "",
+      "beschreibung": "0a1bb1179d4f"
+    },
+    {
+      "pfad": "Körperstelle › Referenz auf Körperstruktur › Körperstruktur (Referenz)",
+      "kardinalitaet": "1..1",
+      "datentyp": "",
+      "beschreibung": "c44da269be45"
+    },
+    {
+      "pfad": "Körperstelle › SNOMED CT®-Code",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "code",
+      "bindung": {
+        "wertelisten": ["SNOMEDCTBodyStructures (example)"],
+        "codes": 1,
+        "codesPruefsumme": "19e2ef6c94ab"
+      },
+      "beschreibung": "60af8fdfdb7b"
+    },
+    {
+      "pfad": "Körperstelle › Bezeichnung",
+      "kardinalitaet": "Wenn Körperstruktur nicht referenziert wird : 0..1 Wenn Körperstruktur referenziert wird : 0..0",
+      "datentyp": "string",
+      "beschreibung": "be96ac3cf3eb"
+    },
+    {
+      "pfad": "Notiz",
+      "kardinalitaet": "0..*",
+      "datentyp": "",
+      "beschreibung": "b3948ea402e1"
+    },
+    {
+      "pfad": "Notiz › Autor:in",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "1fa13562b6d1"
+    },
+    {
+      "pfad": "Notiz › Autor:in › Referenz",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "6ba2ac2ac6e9"
+    },
+    {
+      "pfad": "Notiz › Autor:in › Referenz › TI Practitioner (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "953a7b2e380d"
+    },
+    {
+      "pfad": "Notiz › Autor:in › Referenz › TI PractitionerRole (Referenz)",
+      "kardinalitaet": "0..1",
+      "datentyp": "",
+      "beschreibung": "a38d0e290d19"
+    },
+    {
+      "pfad": "Notiz › Autor:in › Freitext",
+      "kardinalitaet": "0..1",
+      "datentyp": "string",
+      "beschreibung": "ea6f1c58538e"
+    },
+    {
+      "pfad": "Notiz › Zeitpunkt der Erstellung",
+      "kardinalitaet": "0..1",
+      "datentyp": "datetime",
+      "beschreibung": "aad8f1a8d095"
+    },
+    {
+      "pfad": "Notiz › Text",
+      "kardinalitaet": "1..1",
+      "datentyp": "string",
+      "beschreibung": "7ced1c060c0c"
+    }
+  ]
+}
